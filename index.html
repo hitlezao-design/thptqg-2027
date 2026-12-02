@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thư viện học tập THPTQG 2027</title>
+<style>
+:root {
+  --navy:#102c54; --blue:#2864db; --bg:#f3f6fc;
+  --white:#fff; --muted:#68758b; --line:#e2e8f1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#17243b;
+font-family:Arial, sans-serif}
+header{background:var(--navy);color:white;padding:25px 6%}
+header h1{margin:0 0 8px;font-size:clamp(23px,4vw,34px)}
+header p{margin:0;color:#d6e3fa}
+nav{background:#193c6b;padding:12px 5%;display:flex;
+gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+nav a:hover{text-decoration:underline}
+main{max-width:1150px;margin:auto;padding:24px 18px}
+.hero{background:linear-gradient(120deg,#dceaff,#fff);
+border-radius:18px;padding:28px;margin-bottom:22px}
+.hero h2{color:var(--navy);font-size:26px;margin:0 0 8px}
+.hero p{color:#53647e;line-height:1.6}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+input,select{padding:12px;border:1px solid var(--line);
+border-radius:10px;font-size:15px;background:white}
+#search{flex:1;min-width:200px}
+.subjects{display:grid;grid-template-columns:repeat(4,1fr);
+gap:13px;margin-bottom:22px}
+.subject{border:2px solid transparent;background:white;
+border-radius:15px;padding:18px 12px;text-align:left;
+cursor:pointer;min-height:105px}
+.subject:hover,.subject.active{border-color:var(--blue);
+background:#edf3ff}
+.subject strong{display:block;font-size:19px;margin-bottom:8px}
+.subject small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:18px}
+.panel{background:white;border:1px solid var(--line);
+border-radius:15px;padding:19px;margin-bottom:18px}
+h2{font-size:20px;color:var(--navy);margin:0 0 14px}
+h3{font-size:17px;margin:0 0 8px}
+.source{padding:12px 0;border-bottom:1px solid var(--line)}
+a{color:var(--blue)}
+.source a{font-weight:bold;text-decoration:none}
+.source a:hover{text-decoration:underline}
+.topic{border-top:1px solid var(--line);padding:15px 0}
+.topic:first-child{border-top:0}
+.topic summary{font-weight:bold;cursor:pointer;color:#193c6b}
+.topic p{color:#526078;line-height:1.6}
+.tag{display:inline-block;background:#edf2fa;border-radius:20px;
+padding:5px 9px;font-size:12px;margin:3px}
+.done{display:flex;gap:8px;align-items:center;
+font-size:13px;color:#5e6b81;margin-top:10px}
+.done input{width:auto}
+.note{font-size:12px;color:#8a641c;background:#fff6e3;
+padding:10px;border-radius:8px;line-height:1.5}
+.progress{height:9px;background:#e9edf5;border-radius:20px}
+.progress div{height:100%;background:#2864db;width:0;
+border-radius:20px}
+footer{text-align:center;padding:25px;color:#68758b;font-size:13px}
+@media(max-width:750px){
+ .subjects{grid-template-columns:repeat(2,1fr)}
+ .layout{grid-template-columns:1fr}
+}
+@media(max-width:400px){main{padding:15px 10px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🎓 THƯ VIỆN HỌC TẬP THPTQG 2027</h1>
+<p>Học đúng trọng tâm – Luyện tập có chiến lược – Chinh phục mục tiêu</p>
+</header>
+<nav>
+<a href="#" onclick="showHome()">Trang chủ</a>
+<a href="#subjects">Các môn học</a>
+<a href="#resources">Nguồn học liệu</a>
+<a href="#progress">Tiến độ</a>
+</nav>
+<main>
+<section class="hero">
+<h2>Chào mừng đến với thư viện học tập!</h2>
+<p>Không gian học tập cá nhân dành cho Toán, Vật lí, Ngữ văn
+và Địa lí. Tìm chuyên đề, mở nguồn học liệu và theo dõi
+những nội dung bạn đã hoàn thành.</p>
+</section>
+
+<div class="tools">
+<input id="search" placeholder="🔎 Tìm chuyên đề hoặc dạng bài...">
+<select id="filter">
+<option value="">Tất cả nội dung</option>
+<option value="Kiến thức">Kiến thức</option>
+<option value="Luyện tập">Luyện tập</option>
+<option value="Luyện đề">Luyện đề</option>
+</select>
+</div>
+
+<h2 id="subjects">📚 Chọn môn học</h2>
+<section class="subjects" id="subjectCards"></section>
+
+<div class="layout">
+<aside>
+<section class="panel" id="resources">
+<h2>🔗 Nguồn học liệu</h2>
+<div id="sourceList"></div>
+</section>
+<section class="panel" id="progress">
+<h2>📊 Tiến độ học tập</h2>
+<div class="progress"><div id="bar"></div></div>
+<p id="progressText">0 nội dung đã hoàn thành</p>
+<p class="note">Tiến độ được lưu trên trình duyệt của thiết bị này.
+Nếu đổi thiết bị hoặc xóa dữ liệu trình duyệt, tiến độ có thể mất.</p>
+</section>
+</aside>
+
+<section class="panel">
+<h2 id="subjectTitle">Toán</h2>
+<p id="subjectIntro">Chọn chuyên đề để bắt đầu học.</p>
+<div id="topicList"></div>
+</section>
+</div>
+</main>
+<footer>
+THPTQG 2027 · Thư viện học tập cá nhân
+</footer>
+
+<script>
+const data=[
+{
+ id:"math",name:"Toán",icon:"📐",
+ intro:"Học theo chuyên đề, chú trọng tư duy và bài toán thực tế.",
+ sources:[
+ ["Thầy Supro – TikTok","https://www.tiktok.com/@thy.sn.pro"],
+ ["Anh Shipper Toán – YouTube","https://www.youtube.com/@AnhShiperToan"],
+ ["TOANMATH","https://toanmath.com/"]
+ ],
+ topics:[
+ ["Hàm số và ứng dụng đạo hàm","Kiến thức","Khảo sát hàm số, tính đơn điệu, cực trị, giá trị lớn nhất – nhỏ nhất, tối ưu hóa."],
+ ["Mũ và logarit","Kiến thức","Lũy thừa, logarit, phương trình và bất phương trình."],
+ ["Nguyên hàm và tích phân","Kiến thức","Nguyên hàm, tích phân và ứng dụng."],
+ ["Vectơ và tọa độ không gian","Luyện tập","Vectơ, hệ tọa độ Oxyz và bài toán hình học không gian."],
+ ["Xác suất","Luyện tập","Các bài toán xác suất theo chương trình mới."],
+ ["Toán thực tế","Luyện tập","Mô hình hóa, tối ưu, chi phí, lợi nhuận và chuyển động."],
+ ["Bài tập vận dụng cao","Luyện tập","Các bài toán nhiều bước, kết hợp kiến thức."],
+ ["Đề thi và đề luyện","Luyện đề","Đề tốt nghiệp, đề trường và đề thi thử."]
+ ]
+},
+{
+ id:"physics",name:"Vật lí",icon:"⚛️",
+ intro:"Bám sát Vật lí 12 – Kết nối tri thức và chương trình mới.",
+ sources:[
+ ["Thầy Vũ Ngọc Anh","https://www.youtube.com/@thayvnachuyenluyenthivatly"],
+ ["Thầy Vũ Tuấn Anh","https://www.youtube.com/@Th%E1%BA%A7yV%C5%A9Tu%E1%BA%A5nAnh-V%E1%BA%ADtL%C3%BD"]
+ ],
+ topics:[
+ ["Chương 1 – Vật lí nhiệt","Kiến thức","Cấu trúc chất, nội năng, nhiệt độ, nhiệt lượng và sự chuyển thể."],
+ ["Chương 2 – Khí lí tưởng","Kiến thức","Mô hình động học phân tử, các định luật chất khí và phương trình trạng thái."],
+ ["Chương 3 – Từ trường","Kiến thức","Từ trường và các nội dung theo sách giáo khoa mới."],
+ ["Chương 4 – Vật lí hạt nhân","Kiến thức","Cấu trúc hạt nhân, phóng xạ, phản ứng hạt nhân và năng lượng liên kết."],
+ ["Bài tập theo chuyên đề","Luyện tập","Bài tập định tính, định lượng và vận dụng thực tế."],
+ ["Đề thi và chữa đề","Luyện đề","Luyện đề theo cấu trúc thi tốt nghiệp mới."]
+ ]
+},
+{
+ id:"literature",name:"Ngữ văn",icon:"📖",
+ intro:"Rèn đọc hiểu, tư duy lập luận và kỹ năng viết.",
+ sources:[
+ ["Học Văn Cô Sương Mai","https://www.youtube.com/@suongmaiqanda"]
+ ],
+ topics:[
+ ["Đọc hiểu","Kiến thức","Xác định nội dung, thông tin, nghệ thuật và trả lời câu hỏi đọc hiểu."],
+ ["Nghị luận xã hội","Luyện tập","Xác định vấn đề, lập luận, dẫn chứng, phản biện và liên hệ."],
+ ["Nghị luận văn học","Luyện tập","Phân tích thơ, truyện, nhân vật, chủ đề và nghệ thuật."],
+ ["Kỹ năng viết","Kiến thức","Lập dàn ý, triển khai luận điểm, diễn đạt và liên kết."],
+ ["Luyện đề tổng hợp","Luyện đề","Luyện đọc hiểu và viết theo cấu trúc đề thi mới."]
+ ]
+},
+{
+ id:"geography",name:"Địa lí",icon:"🌏",
+ intro:"Kết hợp bài giảng, tài liệu và luyện kỹ năng Địa lí.",
+ sources:[
+ ["Website Địa Lí Thầy Tùng – lớp 12 mới","https://dialithaytung.vn/lop-12-ct-moi"],
+ ["YouTube Địa lí thầy Tùng","https://www.youtube.com/@%C4%90%E1%BB%8Bal%C3%ADth%E1%BA%A7yT%C3%B9ng"]
+ ],
+ topics:[
+ ["Địa lí tự nhiên","Kiến thức","Vị trí địa lí, thiên nhiên, khí hậu, sông ngòi, đất và sinh vật."],
+ ["Địa lí dân cư","Kiến thức","Dân số, lao động, việc làm và đô thị hóa."],
+ ["Các ngành kinh tế","Kiến thức","Nông nghiệp, công nghiệp, dịch vụ và chuyển dịch cơ cấu."],
+ ["Các vùng kinh tế","Kiến thức","Thế mạnh, hạn chế và phân bố kinh tế vùng."],
+ ["Kĩ năng Địa lí","Luyện tập","Bảng số liệu, biểu đồ, nhận xét, tính toán và Atlat."],
+ ["Luyện đề","Luyện đề","Trắc nghiệm, đúng – sai và đề tổng hợp."]
+ ]
+}
+];
+
+let current="math";
+let completed=JSON.parse(localStorage.getItem("completed2027")||"{}");
+
+function renderCards(){
+ document.getElementById("subjectCards").innerHTML=data.map(s=>
+ `<button class="subject ${s.id===current?"active":""}" onclick="selectSubject('${s.id}')">
+ <strong>${s.icon} ${s.name}</strong><small>${s.sources.length} nguồn học liệu</small>
+ </button>`).join("");
+}
+function selectSubject(id){
+ current=id;
+ render();
+}
+function renderSources(s){
+ document.getElementById("sourceList").innerHTML=s.sources.map(x=>
+ `<div class="source"><a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a></div>`
+ ).join("");
+}
+function renderTopics(s){
+ const q=document.getElementById("search").value.toLowerCase();
+ const f=document.getElementById("filter").value;
+ const list=s.topics.filter(t=>
+ (!f||t[1]===f)&&(!q||t.join(" ").toLowerCase().includes(q))
+ );
+ document.getElementById("topicList").innerHTML=list.length?list.map(t=>{
+ const key=s.id+"-"+t[0];
+ return `<div class="topic">
+ <details><summary>${t[0]}</summary>
+ <p>${t[2]}</p><span class="tag">${t[1]}</span>
+ <label class="done"><input type="checkbox" ${completed[key]?"checked":""}
+ onchange="markDone('${key}',this.checked)"> Đánh dấu đã học</label>
+ </details></div>`;
+ }).join(""):"<p>Không tìm thấy nội dung phù hợp.</p>";
+}
+function markDone(key,value){
+ completed[key]=value;
+ localStorage.setItem("completed2027",JSON.stringify(completed));
+ updateProgress();
+}
+function updateProgress(){
+ let total=data.reduce((n,s)=>n+s.topics.length,0);
+ let count=Object.values(completed).filter(Boolean).length;
+ document.getElementById("bar").style.width=Math.min(100,count/total*100)+"%";
+ document.getElementById("progressText").textContent=count+" nội dung đã hoàn thành / "+total;
+}
+function render(){
+ const s=data.find(x=>x.id===current);
+ renderCards();
+ renderSources(s);
+ document.getElementById("subjectTitle").textContent=s.icon+" "+s.name;
+ document.getElementById("subjectIntro").textContent=s.intro;
+ renderTopics(s);
+ updateProgress();
+}
+function showHome(){selectSubject("math")}
+document.getElementById("search").addEventListener("input",()=>renderTopics(data.find(x=>x.id===current)));
+document.getElementById("filter").addEventListener("change",()=>renderTopics(data.find(x=>x.id===current)));
+render();
+</script>
+</body>
+</html>
